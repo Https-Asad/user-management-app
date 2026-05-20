@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit User</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+  <div class="bg-white p-6 rounded-2xl shadow-lg w-[350px]">
+
+    <h2 class="text-2xl font-bold text-center mb-4">Edit User</h2>
+
+
+    <img 
+      src="<%= user.image %>" 
+      class="w-20 h-20 rounded-full mx-auto object-cover mb-4 border"
+    />
+
+    <form action="/update/<%= user._id %>" method="POST" class="space-y-3">
+
+      <input 
+        type="text" 
+        name="username" 
+        value="<%= user.username %>"
+        placeholder="Enter Name"
+        class="w-full p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+        required
+      />
+
+      <input 
+        type="email" 
+        name="email" 
+        value="<%= user.email %>"
+        placeholder="Enter Email"
+        class="w-full p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+        required
+      />
+
+      <input 
+        type="text" 
+        name="image" 
+        value="<%= user.image %>"
+        placeholder="Image URL"
+        class="w-full p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+      />
+
+      <button 
+        type="submit"
+        class="w-full bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600 transition"
+      >
+        Update
+      </button>
+
+    </form>
+
+    <a 
+      href="/" 
+      class="block text-center mt-4 text-gray-600 hover:text-black"
+    >
+      ⬅ Back
+    </a>
+
+  </div>
+
+</body>
+
+
+
+<script>
+  const input = document.querySelector('input[name="image"]');
+  const img = document.querySelector('img');
+
+  input.addEventListener('input', () => {
+    img.src = input.value;
+  });
+</script>
+
+</html>
